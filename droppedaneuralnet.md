@@ -319,4 +319,4 @@ And this approach converged to 0! Therefore solving the puzzle. I just had to co
 
 While I was writing this, I also realised that i had not set a seed for my random search and first best order, so I ran the notebook again, only to find out that many times I just get stuck in local optimas. And in some very lucky way, I hit a config on the first try of setting it up that worked (my following attemts all converged at very low MSE which makes me thing that it might be a matter of only a few blocks). But that will teach me to set seeds when i do something. But some ideas that I might explore to make sure we always converge are: sampling from a variety of starts and running multiple climbs, occasionaly accept swaps that are worse with a decreasing probability to try and escape local optimas.
 
-(Just in case, here is the sha256 of my answer 093be1cf2d24094db903cbc3e8d33d306ebca49c6accaa264e44b0b675e7d9c4)
+(Just in case, here is the sha256 of my answer 093be1cf2d24094db903cbc3e8d33d306ebca49c6accaa264e44b0b675e7d9c4). and you can find the code solutions in my github, in particular notebook 4 can be executed to get the solution (sometimes).
