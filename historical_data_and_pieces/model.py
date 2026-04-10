@@ -1,0 +1,36 @@
+import torch.nn as nn
+
+class Block(nn.Module):
+    def __init__(self, in_dim: int, hidden_dim: int):
+        super().__init__()
+        self.inp = nn.Linear(in_dim, hidden_dim)
+        self.activation = nn.ReLU()
+        self.out = nn.Linear(hidden_dim, in_dim)
+
+    def forward(self, x):
+        residual = x
+        x = self.inp(x)
+        x = self.activation(x)
+        x = self.out(x)
+        return residual + x
+
+class LastLayer(nn.Module):
+    def __init__(self, in_dim: int, out_dim: int):
+        super().__init__()
+        self.layer = nn.Linear(in_dim, out_dim)
+
+    def forward(self, x):
+        return self.layer(x)
+
+
+class Model(nn.Module):
+    def __init__(self, in_dim: int, hidden_dim: int, num_blocks: int):
+        super().__init__()
+        self.blocks = nn.ModuleList([Block(in_dim, hidden_dim) for _ in range(num_blocks)])
+        self.last = LastLayer(in_dim, out_dim=1)
+
+    def forward(self, x):
+        for block in self.blocks:
+            x = block(x)
+        return self.last(x)
+
